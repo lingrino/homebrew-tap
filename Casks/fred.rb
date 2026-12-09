@@ -1,6 +1,6 @@
 cask "fred" do
-  version "0.0.49"
-  sha256 "65768987b298f8650f69d69d09feacfded2b1a2bb7cd1680c979e530e47d32ac"
+  version "0.0.50"
+  sha256 "27e0297c6ae2de655e75e7edb1a38cd100d98cae87be9c650db3a8eb9631aa29"
 
   url "https://github.com/lingrino/fred/releases/download/v#{version}/Fred-#{version}.zip"
   name "Fred"
