@@ -1,11 +1,17 @@
 cask "remotetv" do
-  version "0.0.20"
-  sha256 "2b04a5360bd6353f836ec8dc1d268439ed2a7694562386d6567022b1fc364e54"
+  version "0.0.21"
+  sha256 "cb1d678a5042501766db02501168919d0ff6c404b720fea7cde3e76b309d5f41"
 
-  url "https://github.com/lingrino/remotetv/releases/download/v#{version}/RemoteTV-#{version}.zip"
+  # A private repository: the zip comes through the GitHub API with your own access
+  # (`gh auth login`, or a HOMEBREW_GITHUB_API_TOKEN that can read lingrino/apps).
+  url "https://api.github.com/repos/lingrino/apps/releases/assets/914666172",
+      header: [
+        "Accept: application/octet-stream",
+        "Authorization: Bearer #{GitHub::API.github_cli_token || GitHub::API.credentials}",
+      ]
   name "RemoteTV"
   desc "Apple TV remote"
-  homepage "https://github.com/lingrino/remotetv"
+  homepage "https://github.com/lingrino/apps/tree/main/remotetv"
 
   depends_on arch: :arm64
 
