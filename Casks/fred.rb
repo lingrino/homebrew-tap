@@ -1,11 +1,17 @@
 cask "fred" do
-  version "0.0.50"
-  sha256 "27e0297c6ae2de655e75e7edb1a38cd100d98cae87be9c650db3a8eb9631aa29"
+  version "0.0.51"
+  sha256 "2b4c77979b6c45c0579756afd3e362f258e8deb1d1328b9ce816acf32359407d"
 
-  url "https://github.com/lingrino/fred/releases/download/v#{version}/Fred-#{version}.zip"
+  # A private repository: the zip comes through the GitHub API with your own access
+  # (`gh auth login`, or a HOMEBREW_GITHUB_API_TOKEN that can read lingrino/apps).
+  url "https://api.github.com/repos/lingrino/apps/releases/assets/914666634",
+      header: [
+        "Accept: application/octet-stream",
+        "Authorization: Bearer #{GitHub::API.github_cli_token || GitHub::API.credentials}",
+      ]
   name "Fred"
   desc "Launcher and clipboard manager"
-  homepage "https://github.com/lingrino/fred"
+  homepage "https://github.com/lingrino/apps/tree/main/fred"
 
   depends_on arch: :arm64
 
