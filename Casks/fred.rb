@@ -1,13 +1,13 @@
 cask "fred" do
-  version "0.0.51"
-  sha256 "2b4c77979b6c45c0579756afd3e362f258e8deb1d1328b9ce816acf32359407d"
+  version "0.0.52"
+  sha256 "31dbb4db84798b2ec5ed49c340a61962d6296e09afc0d91740c68432a9a74b5c"
 
-  # A private repository: the zip comes through the GitHub API with your own access
-  # (`gh auth login`, or a HOMEBREW_GITHUB_API_TOKEN that can read lingrino/apps).
-  url "https://api.github.com/repos/lingrino/apps/releases/assets/914666634",
+  # Homebrew needs read access to lingrino/apps. HOMEBREW_GITHUB_API_TOKEN
+  # takes precedence over the GitHub CLI login.
+  url "https://api.github.com/repos/lingrino/apps/releases/assets/924131886",
       header: [
         "Accept: application/octet-stream",
-        "Authorization: Bearer #{GitHub::API.github_cli_token || GitHub::API.credentials}",
+        "Authorization: Bearer #{GitHub::API.credentials}",
       ]
   name "Fred"
   desc "Launcher and clipboard manager"
