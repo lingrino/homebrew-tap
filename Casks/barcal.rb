@@ -1,13 +1,13 @@
 cask "barcal" do
-  version "0.0.39"
-  sha256 "0bf01a2da335e8873b5ffab721dfc1fb9da0887518a9332e58ab866043f33199"
+  version "0.0.40"
+  sha256 "e62c2476a6b4e8cbd2c46d7cd219d69f74cef415e5d0cd0fc63f1499d29b0cc6"
 
-  # A private repository: the zip comes through the GitHub API with your own access
-  # (`gh auth login`, or a HOMEBREW_GITHUB_API_TOKEN that can read lingrino/apps).
-  url "https://api.github.com/repos/lingrino/apps/releases/assets/914666270",
+  # Homebrew needs read access to lingrino/apps. HOMEBREW_GITHUB_API_TOKEN
+  # takes precedence over the GitHub CLI login.
+  url "https://api.github.com/repos/lingrino/apps/releases/assets/924131839",
       header: [
         "Accept: application/octet-stream",
-        "Authorization: Bearer #{GitHub::API.github_cli_token || GitHub::API.credentials}",
+        "Authorization: Bearer #{GitHub::API.credentials}",
       ]
   name "Barcal"
   desc "Menu bar calendar that syncs directly with Google Calendar"
