@@ -1,10 +1,10 @@
 cask "coffee" do
-  version "0.0.3"
-  sha256 "bd1a5b56a981ff3b5cfc3fefc93e1b929f87da02fefaae4573500908456b8602"
+  version "0.0.4"
+  sha256 "234b1b94de46917900529656da5a78a9d69846ed589847f9031af8ca74d699a5"
 
   # Homebrew needs read access to lingrino/apps. HOMEBREW_GITHUB_API_TOKEN
   # takes precedence over the GitHub CLI login.
-  url "https://api.github.com/repos/lingrino/apps/releases/assets/934034215",
+  url "https://api.github.com/repos/lingrino/apps/releases/assets/936645733",
       header: [
         "Accept: application/octet-stream",
         "Authorization: Bearer #{GitHub::API.credentials}",
