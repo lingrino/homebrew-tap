@@ -1,10 +1,10 @@
 cask "barcal" do
-  version "0.0.41"
-  sha256 "6bc03f49e49ef74625fe4f7f3289d2321b5048e28b577689c49f66f5b1eedcd5"
+  version "0.0.43"
+  sha256 "66c58a768a88de0ba2eaa64699bfe91f22c5f4e5be256a2f3b2f69b510374c53"
 
   # Homebrew needs read access to lingrino/apps. HOMEBREW_GITHUB_API_TOKEN
   # takes precedence over the GitHub CLI login.
-  url "https://api.github.com/repos/lingrino/apps/releases/assets/930632113",
+  url "https://api.github.com/repos/lingrino/apps/releases/assets/944172944",
       header: [
         "Accept: application/octet-stream",
         "Authorization: Bearer #{GitHub::API.credentials}",
