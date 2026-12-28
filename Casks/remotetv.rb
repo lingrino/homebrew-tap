@@ -1,10 +1,10 @@
 cask "remotetv" do
-  version "0.0.22"
-  sha256 "025c54b2d34f5e7f3480d569c31c2dd688d8df01c335d9bd8db05bd831af1a01"
+  version "0.0.24"
+  sha256 "f294a78a71d4edee7f38efcf9ef99932e14877c0c5e8bb45454352627bf37fc0"
 
   # Homebrew needs read access to lingrino/apps. HOMEBREW_GITHUB_API_TOKEN
   # takes precedence over the GitHub CLI login.
-  url "https://api.github.com/repos/lingrino/apps/releases/assets/924132933",
+  url "https://api.github.com/repos/lingrino/apps/releases/assets/956818151",
       header: [
         "Accept: application/octet-stream",
         "Authorization: Bearer #{GitHub::API.credentials}",
