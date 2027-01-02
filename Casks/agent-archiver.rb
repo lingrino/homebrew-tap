@@ -3,14 +3,18 @@ cask "agent-archiver" do
   require "download_strategy"
 
   class AgentArchiverDownloadStrategy < CurlDownloadStrategy
-    def initialize(url, name, version, **meta)
-      tag, filename = url.split("/").last(2)
-      release = GitHub.get_release("lingrino", "agent-archiver", tag)
-      asset = release.fetch("assets").find { |item| item["name"] == filename }
-      raise CurlDownloadStrategyError, "Missing release asset: #{filename}" unless asset
+    private
 
-      meta[:headers] = ["Accept: application/octet-stream", "Authorization: Bearer #{GitHub::API.credentials}"]
-      super("https://api.github.com/repos/lingrino/agent-archiver/releases/assets/#{asset.fetch("id")}", name, version, **meta)
+    # A public HEAD request for a private release would return 404.
+    def resolve_url_basename_time_file_size(url, timeout: nil)
+      [url, File.basename(url), nil, nil, nil, false]
+    end
+
+    def _fetch(url:, resolved_url:, timeout:)
+      tag, filename = url.split("/").last(2)
+      command!("gh", env: ::Utils::Path.formula_opt_bin_env("gh"), timeout: timeout,
+                args: ["release", "download", tag, "--repo", "github.com/lingrino/agent-archiver",
+                       "--pattern", filename, "--output", temporary_path.to_s, "--clobber"])
     end
   end
 
