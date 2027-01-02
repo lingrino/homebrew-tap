@@ -6,7 +6,7 @@ class Vaku < Formula
   deprecate! date: "2025-09-26", because: "is now published as a cask. install with `brew install --cask lingrino/tap/vaku`"
 
   desc "CLI that extends the official Vault client."
-  homepage "https://vaku.dev/"
+  homepage "https://github.com/lingrino/vaku"
   version "2.8.3"
 
   on_macos do
