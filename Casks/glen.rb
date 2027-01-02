@@ -9,6 +9,8 @@ cask "glen" do
     skip "Auto-generated on release."
   end
 
+  deprecate! date: "2027-01-01", because: :unmaintained
+
   binary "glen"
 
   on_macos do
