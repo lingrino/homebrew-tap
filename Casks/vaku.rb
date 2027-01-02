@@ -2,7 +2,7 @@
 cask "vaku" do
   name "vaku"
   desc "CLI that extends the official Vault client."
-  homepage "https://vaku.dev/"
+  homepage "https://github.com/lingrino/vaku"
   version "2.12.1"
 
   livecheck do
